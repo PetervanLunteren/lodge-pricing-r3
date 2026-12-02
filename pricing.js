@@ -69,7 +69,8 @@ function withinWindow(time, now, hours) {
 
 // Wildlife score S for one lodge at time `now`.
 // data = { deployments, observations, fixes }, see README for the fields.
-export function wildlifeScore(lodge, data, now) {
+// detectionWindowH is the look-back window for camera trap detections.
+export function wildlifeScore(lodge, data, now, detectionWindowH = DETECTION_WINDOW_H) {
   const nowMs = new Date(now).getTime();
 
   const nearbyCameras = new Set(
@@ -82,7 +83,7 @@ export function wildlifeScore(lodge, data, now) {
   for (const o of data.observations) {
     if (isSensitive(o.scientificName)) continue;
     if (!nearbyCameras.has(o.deploymentID)) continue;
-    if (!withinWindow(o.eventStart, nowMs, DETECTION_WINDOW_H)) continue;
+    if (!withinWindow(o.eventStart, nowMs, detectionWindowH)) continue;
     // One event counts once. The group size (count) is not used, or one herd
     // of wildebeest would outweigh every predator.
     score += SPECIES_WEIGHTS[o.scientificName] ?? DEFAULT_WEIGHT;
@@ -108,9 +109,9 @@ export function price(lodge, score) {
 }
 
 // Score and price for every lodge.
-export function priceLodges(data, now) {
+export function priceLodges(data, now, detectionWindowH = DETECTION_WINDOW_H) {
   return data.lodges.map((lodge) => {
-    const score = wildlifeScore(lodge, data, now);
+    const score = wildlifeScore(lodge, data, now, detectionWindowH);
     return { lodge, score, price: price(lodge, score) };
   });
 }

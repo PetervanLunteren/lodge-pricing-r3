@@ -18,6 +18,8 @@
     .lodge-label { font-weight: 600; }
     .legend { padding: 0.4rem 0.6rem; background: #fff; border-radius: 4px; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4); line-height: 1.6; }
     .legend i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border: 1px solid #222; border-radius: 50%; }
+    #window { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+    #window input { flex: 1; max-width: 320px; }
     #error { color: #b00020; }
   </style>
 </head>
@@ -25,6 +27,11 @@
   <h1>Lodge pricing demo</h1>
   <p>Nightly prices rise when more wildlife is near a lodge. All data is synthetic. <span id="as-of"></span></p>
   <p id="error" hidden></p>
+  <div id="window">
+    <label for="days">Look-back window for detections</label>
+    <input id="days" type="range" min="1" max="30" step="1">
+    <output id="days-value" for="days"></output>
+  </div>
   <div id="map"></div>
   <table>
     <thead>

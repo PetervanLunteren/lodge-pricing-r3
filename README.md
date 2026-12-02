@@ -25,6 +25,8 @@ price = clamp(base × (1 + 0.3 × tanh(S / S0)), floor, ceiling)
 * The species weight of every detection at a camera trap within 2 km, in the last 7 days. A detection counts once, whatever the group size.
 * Plus 15 for every collared animal with a fix within 1 km in the last 24 hours.
 
+The slider on the page changes the 7 days to anything from 1 to 30 days and reprices the lodges at once. `S0` does not scale with the window, so a long window pushes every lodge towards its maximum price. The 24 hours for collared animals are fixed.
+
 Weights, `S0` and the other constants are at the top of `pricing.js`. Prices are as of `referenceTime` in `data.json`, not the moment you open the page.
 
 The score is never negative, so a price never drops below the base rate. The floor only matters when it is set above the base rate.

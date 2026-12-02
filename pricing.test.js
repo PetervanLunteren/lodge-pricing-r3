@@ -83,6 +83,20 @@ test('detections count within 7 days only, and not from the future', () => {
   assert.equal(score({ observations: [sighting('Panthera leo', -1)] }), 0);
 });
 
+test('the look-back window for detections can be changed', () => {
+  const data = { deployments: [camera(1)], observations: [sighting('Panthera leo', 30), sighting('Panthera leo', 200)], fixes: [] };
+  const lion = SPECIES_WEIGHTS['Panthera leo'];
+  assert.equal(wildlifeScore(lodge, data, NOW, 24), 0);
+  assert.equal(wildlifeScore(lodge, data, NOW, 48), lion);
+  assert.equal(wildlifeScore(lodge, data, NOW), lion);
+  assert.equal(wildlifeScore(lodge, data, NOW, 30 * 24), 2 * lion);
+});
+
+test('the look-back window does not change the 24 hour collar window', () => {
+  const data = { deployments: [], observations: [], fixes: [fix('EL-01', 'Loxodonta africana', 0.5, 30)] };
+  assert.equal(wildlifeScore(lodge, data, NOW, 30 * 24), 0);
+});
+
 test('rare species weigh more than common ones', () => {
   const leopard = score({ observations: [sighting('Panthera pardus')] });
   const zebra = score({ observations: [sighting('Equus quagga')] });
