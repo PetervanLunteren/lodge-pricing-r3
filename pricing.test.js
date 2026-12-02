@@ -161,7 +161,7 @@ test('data.json holds no sensitive species', () => {
 test('data.json has the agreed shape', () => {
   const now = new Date(data.referenceTime).getTime();
   const day = 24 * 3600 * 1000;
-  assert.equal(data.lodges.length, 4);
+  assert.equal(data.lodges.length, 5);
   assert.equal(data.deployments.length, 12);
 
   const cameras = new Set(data.deployments.map((d) => d.deploymentID));

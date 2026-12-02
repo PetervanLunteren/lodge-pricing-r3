@@ -23,6 +23,7 @@ const LODGES = [
   { name: 'Sidai Plains Camp', x: 3.0, y: 3.0, baseRate: 480, floor: 400, ceiling: 650 },
   { name: 'Kopje View Lodge', x: -2.5, y: -3.0, baseRate: 380, floor: 320, ceiling: 520 },
   { name: 'Marula Bend Camp', x: 3.5, y: -2.5, baseRate: 300, floor: 250, ceiling: 420 },
+  { name: 'Twiga Hill Camp', x: 3.0, y: 4.5, baseRate: 450, floor: 380, ceiling: 590 },
 ];
 
 // activity scales the number of detections per day.
