@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lodge pricing demo</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
+  <style>
+    body { margin: 0 auto; padding: 1rem; max-width: 1000px; font: 16px/1.5 system-ui, sans-serif; color: #222; }
+    h1 { margin: 0; font-size: 1.5rem; }
+    p { margin: 0.25rem 0 1rem; color: #555; }
+    #map { height: 60vh; min-height: 360px; border-radius: 6px; }
+    table { width: 100%; margin-top: 1rem; border-collapse: collapse; }
+    th, td { padding: 0.5rem 0.75rem; border-bottom: 1px solid #ddd; text-align: right; }
+    th:first-child, td:first-child { text-align: left; }
+    td:last-child { font-weight: 600; }
+    .lodge-label { font-weight: 600; }
+    .legend { padding: 0.4rem 0.6rem; background: #fff; border-radius: 4px; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4); line-height: 1.6; }
+    .legend i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border: 1px solid #222; border-radius: 50%; }
+    #error { color: #b00020; }
+  </style>
+</head>
+<body>
+  <h1>Lodge pricing demo</h1>
+  <p>Nightly prices rise when more wildlife is near a lodge. All data is synthetic. <span id="as-of"></span></p>
+  <p id="error" hidden></p>
+  <div id="map"></div>
+  <table>
+    <thead>
+      <tr><th>Lodge</th><th>Base rate</th><th>Wildlife score</th><th>Today's price</th></tr>
+    </thead>
+    <tbody id="lodges"></tbody>
+  </table>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

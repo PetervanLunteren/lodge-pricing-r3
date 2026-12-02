@@ -1,0 +1,10 @@
+{
+  "name": "lodge-pricing-r3",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate": "node generate-data.js",
+    "test": "node --test pricing.test.js",
+    "start": "python3 -m http.server 8000"
+  }
+}
